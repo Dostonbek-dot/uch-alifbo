@@ -39,11 +39,12 @@
     "dist"
   ],
   "scripts": {
-    "build": "esbuild src/auto.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=dist/uch-alifbo.js",
+    "build": "node build.js",
     "build:wordpress": "npm run build && node wordpress/build.js",
     "test": "node --test",
     "demo": "npm run build && node demo/serve.js",
-    "prepack": "npm test && npm run build"
+    "prepack": "npm run build",
+    "prepublishOnly": "npm test"
   },
   "dependencies": {
     "lotin-kirill": "^1.5.0"

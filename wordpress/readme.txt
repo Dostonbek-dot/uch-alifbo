@@ -1,7 +1,7 @@
 === Uch Alifbo: Uzbek Alphabet Switcher ===
 Tags: uzbek, transliteration, latin, cyrillic, alphabet
 Requires at least: 6.5
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.1.0
 License: GPLv2 or later
@@ -23,7 +23,7 @@ Use the shortcode [alifbo] to put the switcher in your header or on a page.
 
 Some words, mostly names, can come out wrong in Cyrillic. Read your main pages in Cyrillic and add such names to "Names that must not change".
 
-The source of uch-alifbo.js is at https://github.com/Dostonbek-dot/uch-alifbo
+The source of uch-alifbo.js is at https://github.com/Dostonbek-dot/uch-alifbo. That file is under the MIT licence and includes the MIT libraries lotin-kirill and anchorme.
 
 == Changelog ==
 

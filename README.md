@@ -1,11 +1,11 @@
 # uch-alifbo
 
-Uzbekistan's revised Latin alphabet takes effect on 22 April 2027: Sh, Ch, Oʻ and Gʻ become Ş, Ç, Ö and Ğ. For years people will read and type Uzbek in three alphabets.
+Uzbekistan's revised Latin alphabet [takes effect on 22 April 2027](https://lex.uz/uz/docs/-8548754): Sh, Ch, Oʻ and Gʻ become Ş, Ç, Ö and Ğ. For some time people will read and type Uzbek in three alphabets.
 
 uch-alifbo ("three alphabets") does two things for a website:
 
-- **A switcher.** One line of HTML lets visitors read the site in the 1995 Latin, the new Latin or the Cyrillic alphabet.
-- **A font check.** One command tells you whether the site's fonts have the new letters.
+- The switcher lets visitors read the site in the 1995 Latin, the new Latin or the Cyrillic alphabet. You add one line of HTML.
+- The font check tells you whether the site's fonts have the new letters. You run one command.
 
 [Oʻzbekcha](README.uz.md)
 
@@ -13,7 +13,7 @@ uch-alifbo ("three alphabets") does two things for a website:
 
 ## Add the switcher
 
-Build `dist/uch-alifbo.js` (`npm install && npm run build`), put it on your site and add:
+Download [uch-alifbo.js](https://github.com/Dostonbek-dot/uch-alifbo/releases/latest/download/uch-alifbo.js), put it on your site and add:
 
 ```html
 <script src="/uch-alifbo.js" defer data-keep="My Brand"></script>
@@ -37,10 +37,17 @@ To leave a part of the page alone, add `translate="no"` or `data-alifbo="off"` t
 
 ## WordPress
 
-`npm run build:wordpress` makes `dist/uch-alifbo-wordpress.zip`. Upload it under Plugins > Add New. The settings page has the names to keep, what a first-time visitor sees and the place of the switcher. `[alifbo]` puts the switcher in your header or on a page. The WordPress search works in all three alphabets.
+Download [uch-alifbo-wordpress.zip](https://github.com/Dostonbek-dot/uch-alifbo/releases/latest/download/uch-alifbo-wordpress.zip) and upload it under Plugins > Add New Plugin > Upload Plugin. It needs WordPress 6.5 or newer.
+
+The settings page has the names to keep, what a first-time visitor sees and the place of the switcher. `[alifbo]` puts the switcher in your header or on a page. The WordPress search works in all three alphabets.
 
 ## With a bundler
 
+```
+npm install --allow-git=root github:Dostonbek-dot/uch-alifbo
+```
+
+npm 12 needs `--allow-git=root` because the package comes from GitHub.
 
 ```js
 import { start } from 'uch-alifbo';
@@ -54,7 +61,7 @@ Colours are CSS variables: `--alifbo-background`, `--alifbo-text`, `--alifbo-act
 ## What it changes, and what it does not
 
 - It changes text, the page title, and `placeholder`, `title`, `alt` and `aria-label`. Text that appears later is converted too.
-- It never touches links, code, typed text, or form values sent to your server.
+- It never touches links, code or form values. Text a visitor types stays as it is too, except in a [search form](#search).
 - It keeps brands and foreign words: Google, Windows, YouTube, links, email addresses.
 - It leaves elements in another language alone, if they have a `lang` attribute.
 - Switching back restores the original text exactly.
@@ -74,8 +81,11 @@ uchAlifbo.searchKey('шаҳар') === uchAlifbo.searchKey('Shahar'); // true
 
 ## Check your fonts
 
+You need Node 22 or newer, and there is nothing to install.
+
 ```
-node cli/index.js check https://example.uz
+git clone https://github.com/Dostonbek-dot/uch-alifbo
+node uch-alifbo/cli/index.js check https://example.uz
 ```
 
 ```
@@ -93,7 +103,7 @@ The usual cause is a font loaded without its "latin-ext" subset. `Ö` and `Ç` a
 - A foreign word made only of Uzbek letters is converted, unless it is in the [brand list](src/brands.js) or `data-keep`.
 - Text in images, `<canvas>`, iframes and shadow DOM is not converted.
 - The font check reads HTML and CSS. It does not see fonts that JavaScript adds.
-- The file is about 38 KB gzipped, mostly the word list for Cyrillic.
+- The file is about 39 KB gzipped, mostly the word list for Cyrillic.
 
 ## Development
 
@@ -101,10 +111,13 @@ The usual cause is a font loaded without its "latin-ext" subset. `Ö` and `Ç` a
 npm install
 npm test
 npm run demo
+npm run build:wordpress
 ```
+
+The last command makes both download files in `dist`.
 
 The conversion rules come from [lotin-kirill](https://github.com/diyorbek/lotin-kirill). Report a wrong word there if it is also wrong there, and here if it is about web pages, brands or fonts.
 
 ## Licence
 
-MIT, and GPL-2.0-or-later for the WordPress plugin. The demo font is [Commissioner](https://github.com/kosbarts/Commissioner), under the [Open Font License](demo/fonts/OFL.txt).
+MIT, and GPL-2.0-or-later for the WordPress plugin. `uch-alifbo.js` includes [lotin-kirill](https://github.com/diyorbek/lotin-kirill) and [anchorme](https://github.com/alexcorvi/anchorme.js), both MIT. The demo font is [Commissioner](https://github.com/kosbarts/Commissioner), under the [Open Font License](demo/fonts/OFL.txt).

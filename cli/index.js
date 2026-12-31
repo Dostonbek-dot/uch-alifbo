@@ -3,9 +3,9 @@ import { check, LETTERS } from './check.js';
 
 const HELP = `Check that a website's fonts have the letters of the new Uzbek alphabet.
 
-  npx uch-alifbo check https://example.uz
-  npx uch-alifbo check index.html
-  npx uch-alifbo check font.woff2
+  uch-alifbo check https://example.uz
+  uch-alifbo check index.html
+  uch-alifbo check font.woff2
 
   --json   print the result as JSON
 
