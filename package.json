@@ -1,0 +1,54 @@
+{
+  "name": "uch-alifbo",
+  "version": "0.1.0",
+  "description": "Let visitors read an Uzbek website in the 1995 Latin, the new 2026 Latin or the Cyrillic alphabet, and check that its fonts have the new letters.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Dostonbek Xabibov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dostonbek-dot/uch-alifbo.git"
+  },
+  "keywords": [
+    "uzbek",
+    "ozbek",
+    "alifbo",
+    "yangi-alifbo",
+    "lotin",
+    "kirill",
+    "alphabet",
+    "switcher",
+    "transliteration",
+    "fonts"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "uch-alifbo": "cli/index.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./convert": "./src/convert.js",
+    "./fonts": "./cli/check.js"
+  },
+  "files": [
+    "src",
+    "cli",
+    "dist"
+  ],
+  "scripts": {
+    "build": "esbuild src/auto.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=dist/uch-alifbo.js",
+    "test": "node --test",
+    "demo": "npm run build && node demo/serve.js",
+    "prepack": "npm test && npm run build"
+  },
+  "dependencies": {
+    "lotin-kirill": "^1.5.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0"
+  }
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choʻqqi: Toshkentdan togʻga sayohatlar</title>
+<link rel="icon" href="data:,">
+<script src="/dist/uch-alifbo.js" defer></script>
+<style>
+@font-face { font-family: Commissioner; src: url(/demo/fonts/commissioner.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+:root {
+  --lake: #0b5560; --lake-deep: #083f48; --snow: #f1f5f4; --ink: #0c2a2f; --stone: #4c6468; --line: #cfdad9; --trail: #ff8a3d;
+  --alifbo-font: Commissioner, system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.0625rem/1.6 Commissioner, system-ui, sans-serif; color: var(--ink); background: var(--snow); }
+a { color: inherit; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+h1, h2, h3, .logo { font-variation-settings: "FLAR" 100; line-height: 1.02; letter-spacing: -.02em; text-wrap: balance; }
+
+.hero { position: relative; overflow: hidden; background: var(--lake); color: #fff; }
+.hero::before { content: ""; position: absolute; inset: 0; background: url(/demo/contours.svg) 60% 30% / cover; opacity: .34; }
+.hero > * { position: relative; }
+header { display: flex; align-items: center; gap: 28px; padding-block: 20px; }
+.logo { font-size: 1.75rem; font-weight: 800; text-decoration: none; margin-right: auto; }
+header nav { display: flex; gap: 28px; }
+header nav a { text-decoration: none; padding-block: 10px; }
+header nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.hero-text { padding-block: clamp(72px, 13vw, 168px) clamp(64px, 9vw, 120px); }
+h1 { font-size: clamp(2.7rem, 8.6vw, 7rem); font-weight: 800; max-width: 11ch; }
+.hero-text p { font-size: 1.25rem; max-width: 34ch; margin-block: 26px 34px; }
+.button { display: inline-grid; place-items: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 12px; background: var(--trail); color: #241003; font: 700 1.0625rem Commissioner, system-ui, sans-serif; text-decoration: none; cursor: pointer; }
+.button:hover { background: #ffa062; }
+:focus-visible { outline: 3px solid var(--trail); outline-offset: 3px; }
+
+section { padding-block: clamp(64px, 9vw, 112px); }
+h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 800; }
+.trips-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+input { width: 100%; height: 52px; padding: 0 16px; border: 1px solid #7f9698; border-radius: 12px; background: #fff; color: inherit; font: inherit; }
+input::placeholder { color: #5b7276; }
+.trips-head input { width: min(340px, 100%); }
+.trip { display: grid; grid-template-columns: 7.5rem 1fr auto; gap: 8px 32px; align-items: baseline; padding-block: 26px; border-top: 1px solid var(--line); }
+.trip:last-of-type { border-bottom: 1px solid var(--line); }
+.trip time, .price { font-weight: 600; white-space: nowrap; }
+.trip h3 { font-size: 1.625rem; font-weight: 700; margin-bottom: 8px; line-height: 1.15; }
+.trip p { color: var(--stone); max-width: 56ch; }
+.trip[hidden] { display: none; }
+#none { padding-block: 40px; }
+
+.bring { background: var(--lake-deep); color: #fff; }
+.bring .wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px 72px; }
+.bring p + p { margin-top: 18px; }
+.bring p { font-size: 1.125rem; max-width: 58ch; }
+
+.join { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px 72px; }
+form.sign { display: grid; gap: 14px; }
+label { font-weight: 600; display: grid; gap: 6px; }
+label input { font-weight: 400; }
+.sign .button { justify-self: start; margin-top: 8px; }
+footer { border-top: 1px solid var(--line); padding-block: 28px; color: var(--stone); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  header nav { display: none; }
+  .trip { grid-template-columns: 1fr auto; }
+  .trip > div { grid-column: 1 / -1; grid-row: 2; }
+  .bring .wrap, .join { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="hero">
+  <header class="wrap">
+    <a class="logo" href="#">Choʻqqi</a>
+    <nav><a href="#sayohatlar">Sayohatlar</a><a href="#kerak">Nima olish kerak</a><a href="#yozilish">Yozilish</a></nav>
+    <div data-uch-alifbo></div>
+  </header>
+  <div class="hero-text wrap">
+    <h1>Shanba kuni choʻqqida uchrashamiz</h1>
+    <p>Toshkentdan ertalab chiqamiz, togʻda choy ichamiz, kechqurun shaharga qaytamiz.</p>
+    <a class="button" href="#sayohatlar">Sayohat tanlash</a>
+  </div>
+</div>
+
+<main>
+  <section class="wrap" id="sayohatlar">
+    <div class="trips-head">
+      <h2>Bahorgi sayohatlar</h2>
+      <label class="vh" for="q">Sayohat qidirish</label>
+      <input id="q" type="search" placeholder="Masalan: sharshara">
+    </div>
+    <article class="trip"><time datetime="2027-04-24">24-aprel</time><div><h3>Katta Chimyon</h3><p>Tik yoʻl va shamolli choʻqqi. Oldin togʻga chiqib koʻrganlar uchun.</p></div><span class="price">350 000 soʻm</span></article>
+    <article class="trip"><time datetime="2027-05-01">1-may</time><div><h3>Gulkam sharsharasi</h3><p>Daryo boʻylab sokin yurish. Bolalar bilan ham borsa boʻladi.</p></div><span class="price">220 000 soʻm</span></article>
+    <article class="trip"><time datetime="2027-05-08">8-may</time><div><h3>Chorvoq qirgʻogʻi</h3><p>Suv boʻyida tushlik, keyin qoʻshni qishloqqacha piyoda yoʻl.</p></div><span class="price">250 000 soʻm</span></article>
+    <article class="trip"><time datetime="2027-05-15">15-may</time><div><h3>Zomin archazori</h3><p>Ikki kunlik sayohat. Kechasi chodirda qolamiz va yulduzlarni kuzatamiz.</p></div><span class="price">690 000 soʻm</span></article>
+    <p id="none" hidden>Bunday sayohat topilmadi. Boshqa soʻz bilan qidirib koʻring.</p>
+  </section>
+
+  <section class="bring" id="kerak">
+    <div class="wrap">
+      <h2>Ryukzakka nima solish kerak</h2>
+      <div>
+        <p><b>Sh</b>amoldan saqlaydigan kurtka, qulay poyabzal, bosh kiyim va ikki litr suv. Choy va issiq ovqat bizdan.</p>
+        <p>Yoʻl xaritasini Google Maps yoki iPhone telefoningizga oldindan yuklab oling: togʻda internet yoʻqolishi mumkin.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap join" id="yozilish">
+    <h2>Joyingizni band qiling</h2>
+    <form class="sign" onsubmit="event.preventDefault()">
+      <label>Ismingiz <input name="name" autocomplete="name" placeholder="Shahnoza"></label>
+      <label>Telefon raqamingiz <input name="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67"></label>
+      <button class="button">Yozilish</button>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>Bu uch-alifbo uchun namuna sayt. Choʻqqi klubi oʻylab topilgan.</span><a href="mailto:salom@choqqi.example">salom@choqqi.example</a></div></footer>
+
+<script>
+const box = document.getElementById('q');
+const trips = [...document.querySelectorAll('.trip')];
+box.addEventListener('input', () => {
+  const key = uchAlifbo.searchKey(box.value);
+  for (const trip of trips) trip.hidden = !uchAlifbo.searchKey(trip.textContent).includes(key);
+  document.getElementById('none').hidden = trips.some((trip) => !trip.hidden);
+});
+</script>
+</body>
+</html>
