@@ -27,6 +27,10 @@ Sayt qaysi alifboda yozilganini oʻzi aniqlaydi. Tugma chap pastki burchakda chi
 
 Havolalar, kod, foydalanuvchi yozgan matn va serverga yuboriladigan qiymatlar oʻzgarmaydi. Matn hech qayerga yuborilmaydi.
 
+## WordPress
+
+`npm run build:wordpress` buyrugʻi `dist/uch-alifbo-wordpress.zip` faylini beradi. Uni WordPress plaginlari boʻlimida yuklang. Sozlamalarda oʻzgarmaydigan nomlarni va tugma joyini tanlaysiz. Tugmani sayt tepasiga qoʻyish uchun oʻsha yerga `[alifbo]` deb yozing. Sayt qidiruvi uch alifboda ham ishlaydi.
+
 ## Shriftni tekshirish
 
 ```

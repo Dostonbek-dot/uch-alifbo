@@ -40,6 +40,7 @@
   ],
   "scripts": {
     "build": "esbuild src/auto.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=dist/uch-alifbo.js",
+    "build:wordpress": "npm run build && node wordpress/build.js",
     "test": "node --test",
     "demo": "npm run build && node demo/serve.js",
     "prepack": "npm test && npm run build"

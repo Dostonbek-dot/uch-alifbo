@@ -35,7 +35,12 @@ It finds out which alphabet your site is written in. The switcher appears in the
 
 To leave a part of the page alone, add `translate="no"` or `data-alifbo="off"` to it.
 
-With a bundler:
+## WordPress
+
+`npm run build:wordpress` makes `dist/uch-alifbo-wordpress.zip`. Upload it under Plugins > Add New. The settings page has the names to keep, what a first-time visitor sees and the place of the switcher. `[alifbo]` puts the switcher in your header or on a page. The WordPress search works in all three alphabets.
+
+## With a bundler
+
 
 ```js
 import { start } from 'uch-alifbo';
@@ -102,4 +107,4 @@ The conversion rules come from [lotin-kirill](https://github.com/diyorbek/lotin-
 
 ## Licence
 
-MIT. The demo font is [Commissioner](https://github.com/kosbarts/Commissioner), under the [Open Font License](demo/fonts/OFL.txt).
+MIT, and GPL-2.0-or-later for the WordPress plugin. The demo font is [Commissioner](https://github.com/kosbarts/Commissioner), under the [Open Font License](demo/fonts/OFL.txt).
